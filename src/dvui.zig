@@ -7048,7 +7048,6 @@ pub fn renderText(opts: renderTextOptions) Backend.GenericError!void {
 
     const x_start: f32 = if (cw.snap_to_pixels) @round(opts.rs.r.x) else opts.rs.r.x;
     var x = x_start;
-    var max_x = x_start;
     const y: f32 = if (cw.snap_to_pixels) @round(opts.rs.r.y) else opts.rs.r.y;
 
     if (opts.debug) {
@@ -7152,7 +7151,6 @@ pub fn renderText(opts: renderTextOptions) Backend.GenericError!void {
             }
 
             v.pos.x = x + (gi.leftBearing + gi.w) * target_fraction;
-            max_x = v.pos.x;
             v.uv[0] = gi.uv[0] + gi.w / atlas_size.w;
             builder.appendVertex(v);
 
@@ -7177,7 +7175,7 @@ pub fn renderText(opts: renderTextOptions) Backend.GenericError!void {
 
     if (opts.background_color) |bgcol| {
         opts.rs.r.toPoint(.{
-            .x = max_x,
+            .x = x,
             .y = @max(sel_max_y, opts.rs.r.y + fce.height * target_fraction * opts.font.line_height_factor),
         }).fill(.{}, .{ .color = bgcol, .fade = 0 });
     }
